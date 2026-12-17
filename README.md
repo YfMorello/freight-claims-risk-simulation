@@ -22,7 +22,7 @@ In freight forwarding and cargo insurance, portfolio profitability is sensitive 
 ```text
 freight-claims-risk-simulation/
 ├── data/
-│   ├── raw/                  # Local generated files (ignored by Git)
+│   ├── raw/                  # Local generated files 
 │   └── sample/               # Fixed-seed reproducible sample CSVs
 ├── sql/                      # SQL cleaning and KPI aggregation queries
 ├── src/

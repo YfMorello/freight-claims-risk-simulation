@@ -82,3 +82,28 @@ def test_forecast_leakage_and_non_negative_guard() -> None:
     # Negative forecast must be intercepted
     with pytest.raises(ValueError, match="Negative queue_forecast"):
         guard_predictions_non_negative([12.0, -0.5, 8.0], name="queue_forecast")
+
+import inspect
+from src.simulate_claims import simulate_claims
+
+
+def _run_sim(n_rows: int = 200, seed: int = 42):
+    sig = inspect.signature(simulate_claims)
+    params = sig.parameters
+
+    # 无参版本（直接读默认配置/写死 seed 的写法）
+    if len(params) == 0:
+        return simulate_claims()
+
+    kwargs = {}
+    for count_name in ("n_rows", "n_claims", "num_claims", "n", "rows"):
+        if count_name in params:
+            kwargs[count_name] = n_rows
+            break
+
+    for seed_name in ("seed", "random_seed", "rng_seed"):
+        if seed_name in params:
+            kwargs[seed_name] = seed
+            break
+
+    return simulate_claims(**kwargs)

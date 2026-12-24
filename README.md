@@ -17,3 +17,17 @@ Synthetic freight-claims simulation, deterministic human-in-the-loop triage, con
 PYTHONPATH=. python3 -m src.simulate_claims
 PYTHONPATH=. python3 -m src.triage_rules
 PYTHONPATH=. pytest -q
+
+```
+## Contract Constraints & Triage Invariants
+Enforced in `tests/test_contracts.py` so CI fails on ledger or routing regressions rather than only happy-path outputs:
+- **Subrogation bound**: `subrogation_recovery_eur <= estimated_payout_eur` (plus non-negativity across monetary fields).
+- **Zero-claim invariant**: When `has_claim == False`, both `claimed_amount_eur` and `estimated_payout_eur` must equal `0`.
+- **Mandatory human routing**: Missing supporting docs (`docs_complete == False`), non-compliant contracts or unapproved deck carriage (`contract_compliant == False` or `deck_carriage_approved == False`), declaration mismatches (`declaration_matched == False`), high-value claims (`claimed_amount_eur >= 10000`), and complex incident types (`temp_excursion`, `disputed_liability`) must route to human review.
+- **Determinism**: Fixed `seed=42` reproduction checks to keep schema and guardrail behavior repeatable across runs.
+
+## Baseline Forecasting Layer (Planned / Next Step)
+Designed around three minimal Claims Analytics metrics aligned with time-ordered evaluation:
+- **Targets & split**: Time-based split (e.g., first 70% of months for training, latest 30% for evaluation) forecasting payout intensity (`estimated_payout_eur` / `claimed_amount_eur`) and `route_to_human` queue volume.
+- **Baselines & artifacts**: Compare simple baselines (mean, moving average, or linear/Ridge regression) and export `MAE`, `RMSE`, and per-`incident_type` error breakdowns to `outputs/forecast_metrics.json`.
+- **Decision loop**: Compare forecast error and manual-review queue load before and after threshold tuning or documentation/declaration fixes.

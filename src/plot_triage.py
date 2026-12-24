@@ -10,13 +10,13 @@ def main() -> None:
     reasons = summary["reason_counts"]
 
     palette = {
-        "no_claim_event": "#64748B",
-        "auto_eligible": "#2F855A",
-        "missing_supporting_docs": "#D97706",
-        "coverage_exclusion_review": "#D97706",
-        "complex_incident_type": "#D97706",
-        "declaration_mismatch": "#B91C1C",
-        "high_value_claim": "#B91C1C",
+        "no_claim_event": "#A8C5D6",          # 柔和灰蓝
+        "auto_eligible": "#6FC7B2",           # 薄荷绿
+        "missing_supporting_docs": "#F3D37A", # 柔和黄
+        "coverage_exclusion_review": "#F3D37A",
+        "complex_incident_type": "#F3D37A",
+        "declaration_mismatch": "#7CC6FE",    # 天空蓝
+        "high_value_claim": "#7CC6FE",
     }
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=180, facecolor="#F8FAFC")
@@ -25,7 +25,7 @@ def main() -> None:
     bars = ax1.bar(
         ["Human Review", "Auto-Eligible"],
         [summary["human_review_rows"], summary["auto_eligible_rows"]],
-        color=["#C85A32", "#2B6CB0"],
+        color=["#F3D37A", "#6FC7B2"],
         width=0.52,
         zorder=3,
     )
@@ -56,10 +56,10 @@ def main() -> None:
         ax2.text(v + 1.2, bar.get_y() + bar.get_height() / 2, f"{v}", va="center", fontweight="bold")
 
     legend_patches = [
-        mpatches.Patch(color="#64748B", label="Non-claim"),
-        mpatches.Patch(color="#2F855A", label="Auto-eligible"),
-        mpatches.Patch(color="#D97706", label="Review / Guardrail"),
-        mpatches.Patch(color="#B91C1C", label="Mismatch / High-value"),
+        mpatches.Patch(color="#A8C5D6", label="Non-claim"),
+        mpatches.Patch(color="#6FC7B2", label="Auto-eligible / Sky"),
+        mpatches.Patch(color="#F3D37A", label="Soft Yellow / Review"),
+        mpatches.Patch(color="#7CC6FE", label="Sky Blue / Mismatch"),
     ]
     ax2.legend(handles=legend_patches, loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#E2E8F0", fontsize=8.5)
 

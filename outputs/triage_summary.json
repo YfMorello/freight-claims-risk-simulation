@@ -1,0 +1,126 @@
+{
+  "source_file": "outputs/scenario_delta.csv",
+  "is_synthetic_prototype": true,
+  "thresholds": {
+    "delta_claim_threshold_eur": 100000.0,
+    "stressed_lr_threshold": 0.4
+  },
+  "total_slices": 12,
+  "routed_to_human": 8,
+  "records": [
+    {
+      "row_index": 0,
+      "corridor": "DK-DE-Rhein",
+      "cargo_type": "fragile",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "high_stress_delta_eur",
+        "elevated_stressed_loss_ratio"
+      ]
+    },
+    {
+      "row_index": 1,
+      "corridor": "SE-DK-Oresund",
+      "cargo_type": "temperature_controlled",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "high_stress_delta_eur"
+      ]
+    },
+    {
+      "row_index": 2,
+      "corridor": "NO-DK-Jutland",
+      "cargo_type": "general",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "high_stress_delta_eur",
+        "elevated_stressed_loss_ratio"
+      ]
+    },
+    {
+      "row_index": 3,
+      "corridor": "NO-DK-Jutland",
+      "cargo_type": "temperature_controlled",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "elevated_stressed_loss_ratio"
+      ]
+    },
+    {
+      "row_index": 4,
+      "corridor": "DE-NL-Benelux",
+      "cargo_type": "temperature_controlled",
+      "missing_fields": [],
+      "route_to_human": false,
+      "reasons": []
+    },
+    {
+      "row_index": 5,
+      "corridor": "SE-DK-Oresund",
+      "cargo_type": "general",
+      "missing_fields": [],
+      "route_to_human": false,
+      "reasons": []
+    },
+    {
+      "row_index": 6,
+      "corridor": "NO-DK-Jutland",
+      "cargo_type": "fragile",
+      "missing_fields": [],
+      "route_to_human": false,
+      "reasons": []
+    },
+    {
+      "row_index": 7,
+      "corridor": "DK-DE-Rhein",
+      "cargo_type": "temperature_controlled",
+      "missing_fields": [],
+      "route_to_human": false,
+      "reasons": []
+    },
+    {
+      "row_index": 8,
+      "corridor": "DE-NL-Benelux",
+      "cargo_type": "general",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "negative_delta_sampling_variance_check"
+      ]
+    },
+    {
+      "row_index": 9,
+      "corridor": "DK-DE-Rhein",
+      "cargo_type": "general",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "negative_delta_sampling_variance_check"
+      ]
+    },
+    {
+      "row_index": 10,
+      "corridor": "SE-DK-Oresund",
+      "cargo_type": "fragile",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "negative_delta_sampling_variance_check"
+      ]
+    },
+    {
+      "row_index": 11,
+      "corridor": "DE-NL-Benelux",
+      "cargo_type": "fragile",
+      "missing_fields": [],
+      "route_to_human": true,
+      "reasons": [
+        "negative_delta_sampling_variance_check"
+      ]
+    }
+  ]
+}

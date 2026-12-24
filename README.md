@@ -1,34 +1,38 @@
-# freight-claims-risk-simulation
-# Freight Claims & Portfolio Risk Simulation
+# Freight Claims Risk Simulation
 
-A lightweight, reproducible stochastic simulation project modeling European road freight claims (frequency × severity) and portfolio profitability under normal and stressed scenarios.
+A lightweight, reproducible stochastic simulation prototype modeling European road freight claims (frequency × severity) and portfolio risk under `normal` and `stressed` scenarios.
+
+## Scope & Data Disclaimer
+- All shipment and claim records are synthetically generated locally via `src/simulate_claims.py` with a fixed random seed (`seed=42`).
+- No real PII, carrier-confidential manifests, or third-party insurance datasets are used.
 
 ## Business Context
-
-In freight forwarding and cargo insurance, portfolio profitability is sensitive to both **how often claims happen** (frequency) and **how large each claim is** (severity). This project simulates a synthetic shipment and claims dataset to answer practical questions such as:
-- Which corridors and cargo types drive the highest claim-to-revenue ratio?
-- How does total claim cost shift if claim frequency or average severity rises unexpectedly?
+In freight forwarding and cargo insurance, portfolio risk depends on both **claim frequency** and **claim severity**. This prototype models synthetic shipments to examine:
+- Which corridor × cargo slices drive the highest claim-to-revenue (`loss_ratio`) exposure.
+- How total claims shift when frequency and severity multipliers are stressed.
 
 ## Methodology
-
 - **Synthetic Data Generation (`src/simulate_claims.py`)**
-  - Fixed random seed (`seed=42`) for full reproducibility.
-  - **Claim Frequency:** Modeled with a **Poisson distribution**, varied by cargo type (`general`, `fragile`, `temperature_controlled`).
-  - **Claim Severity:** Modeled with a right-skewed **Gamma distribution**, capped at each shipment's `declared_value_eur`.
-- **Reproducible Sample Data:** Generated sample CSVs are stored in `data/sample/` so the analysis can be inspected and run without external databases.
+  - Fixed seed (`seed=42`) for reproducibility.
+  - **Frequency:** Poisson draws parameterized by cargo type (`general`, `fragile`, `temperature_controlled`).
+  - **Severity:** Gamma draws scaled by stress multipliers, scaled by `sqrt(claim_count)` when multiple claims occur, and capped at `declared_value_eur`.
+- **SQL Analytics (`sql/kpi_summary.sql`)**: DuckDB scenario KPI summary, per-scenario Pareto cumulative share, and `normal` vs. `stressed` delta queries.
+- **Contract Tests (`tests/test_simulation.py`)**: Schema, non-negativity, declared-value cap, and fixed-seed reproducibility checks.
 
 ## Project Structure
-
 ```text
 freight-claims-risk-simulation/
 ├── data/
-│   ├── raw/                  # Local generated files 
-│   └── sample/               # Fixed-seed reproducible sample CSVs
-├── sql/                      # SQL cleaning and KPI aggregation queries
-├── src/
-│   └── simulate_claims.py    # Baseline stochastic simulation script
-├── tests/                    # Data validation and unit tests
+│   └── sample/
+│       └── claims_simulation.csv
 ├── outputs/
-│   └── figures/              # Saved charts and scenario comparisons
+│   └── scenario_delta.csv
+├── sql/
+│   └── kpi_summary.sql
+├── src/
+│   └── simulate_claims.py
+├── tests/
+│   └── test_simulation.py
+├── pytest.ini
 ├── requirements.txt
 └── README.md

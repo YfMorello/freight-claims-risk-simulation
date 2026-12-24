@@ -1,0 +1,13 @@
+corridor,cargo_type,loss_ratio_normal,loss_ratio_stressed,delta_loss_ratio,delta_claim_eur
+DK-DE-Rhein,fragile,0.1483,0.4693,0.3209,147840.87
+SE-DK-Oresund,temperature_controlled,0.0978,0.3876,0.2898,112836.59
+NO-DK-Jutland,general,0.1153,0.4314,0.3161,104701.6
+NO-DK-Jutland,temperature_controlled,0.1747,0.4669,0.2922,89392.69
+DE-NL-Benelux,temperature_controlled,0.0609,0.2033,0.1424,49101.4
+SE-DK-Oresund,general,0.0502,0.1558,0.1055,47824.37
+NO-DK-Jutland,fragile,0.1538,0.2997,0.1459,38366.41
+DK-DE-Rhein,temperature_controlled,0.1659,0.2246,0.0586,33706.11
+DE-NL-Benelux,general,0.0693,0.0472,-0.022,-8098.3
+DK-DE-Rhein,general,0.158,0.1325,-0.0254,-15236.67
+SE-DK-Oresund,fragile,0.1967,0.1429,-0.0538,-15331.86
+DE-NL-Benelux,fragile,0.3278,0.2233,-0.1045,-27389.73

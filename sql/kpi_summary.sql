@@ -1,4 +1,4 @@
--- 1. 情景级 Loss Ratio 总览
+-- 1. Scenario-level loss ratio overview
 CREATE OR REPLACE TEMP TABLE scenario_kpi AS
 SELECT
     stress_scenario,
@@ -12,7 +12,7 @@ GROUP BY stress_scenario;
 
 SELECT * FROM scenario_kpi ORDER BY stress_scenario;
 
--- 2. 走廊 x 货类赔付金额与帕累托累计占比（按情景分别计算）
+-- 2. Corridor x cargo claim amounts and Pareto cumulative share (per scenario)
 WITH slice_loss AS (
     SELECT
         stress_scenario,
@@ -47,7 +47,7 @@ SELECT
 FROM ranked
 ORDER BY stress_scenario, claim_eur DESC;
 
--- 3. Normal vs. Stressed 增量对比
+-- 3. Normal vs. stressed delta comparison
 WITH piv AS (
     SELECT
         corridor,

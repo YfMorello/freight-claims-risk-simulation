@@ -47,3 +47,6 @@ PYTHONPATH=. pytest -q
 - Independent per-scenario sampling at modest shipment counts can produce negative `delta_claim_eur` variance on individual slices; common-random-number pairing is a natural next iteration.
 
 - Policy clauses, OCR/document ingestion, and production serving are intentionally out of scope for this prototype.
+
+## Guardrails Note (P&I-Inspired)
+Triage flags and exclusions (`contract_compliant`, `deck_carriage_approved`, `declaration_matched`) are synthetic, NorthStandard P&I-inspired guardrails for prototyping data contracts and human-in-the-loop routing—not official underwriting or legal coverage advice.

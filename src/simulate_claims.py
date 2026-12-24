@@ -23,6 +23,11 @@ def simulate_claims(n_rows: int = 240, seed: int = 42) -> pd.DataFrame:
     has_claim = rng.random(n_rows) < 0.75
     docs_complete = rng.random(n_rows) < 0.70
 
+    # NorthStandard P&I-inspired guardrail flags (synthetic simulation, not underwriting)
+    contract_compliant = rng.random(n_rows) < 0.88
+    deck_carriage_approved = rng.random(n_rows) < 0.90
+    declaration_matched = rng.random(n_rows) < 0.85
+
     claimed_amount = np.zeros(n_rows, dtype=float)
     liability_cap = np.array([LIABILITY_CAPS[t] for t in incident_types], dtype=float)
     estimated_payout = np.zeros(n_rows, dtype=float)
@@ -49,6 +54,9 @@ def simulate_claims(n_rows: int = 240, seed: int = 42) -> pd.DataFrame:
             "incident_type": incident_types,
             "has_claim": has_claim,
             "docs_complete": docs_complete,
+            "contract_compliant": contract_compliant,
+            "deck_carriage_approved": deck_carriage_approved,
+            "declaration_matched": declaration_matched,
             "claimed_amount_eur": claimed_amount,
             "liability_cap_eur": liability_cap,
             "estimated_payout_eur": estimated_payout,

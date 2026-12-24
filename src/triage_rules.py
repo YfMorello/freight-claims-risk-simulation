@@ -11,8 +11,14 @@ HIGH_VALUE_THRESHOLD_EUR = 10000.0
 def should_route_to_human(row: dict) -> tuple[bool, str]:
     if not bool(row.get("has_claim", True)):
         return False, "no_claim_event"
+    if not bool(row.get("contract_compliant", True)) or not bool(
+        row.get("deck_carriage_approved", True)
+    ):
+        return True, "coverage_exclusion_review"
     if not bool(row.get("docs_complete", False)):
         return True, "missing_supporting_docs"
+    if not bool(row.get("declaration_matched", True)):
+        return True, "declaration_mismatch"
     if float(row.get("claimed_amount_eur", 0.0)) >= HIGH_VALUE_THRESHOLD_EUR:
         return True, "high_value_claim"
     if str(row.get("incident_type", "")) in COMPLEX_INCIDENTS:

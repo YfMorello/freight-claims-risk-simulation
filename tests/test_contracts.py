@@ -8,6 +8,9 @@ REQUIRED_COLUMNS = {
     "incident_type",
     "has_claim",
     "docs_complete",
+    "contract_compliant",
+    "deck_carriage_approved",
+    "declaration_matched",
     "claimed_amount_eur",
     "liability_cap_eur",
     "estimated_payout_eur",
@@ -28,7 +31,7 @@ def test_schema_and_non_negative_contract():
         assert (df[col] >= 0).all()
 
 
-def test_claim_bounds_and_triage_fail_safe():
+def test_claim_bounds_and_pi_triage_routing():
     df = simulate_claims(n_rows=120, seed=42)
 
     no_claim = df[~df["has_claim"]]
@@ -44,13 +47,30 @@ def test_claim_bounds_and_triage_fail_safe():
     route, reason = should_route_to_human(
         {
             "has_claim": True,
+            "contract_compliant": False,
+            "deck_carriage_approved": True,
             "docs_complete": False,
+            "declaration_matched": True,
             "claimed_amount_eur": 500.0,
             "incident_type": "delay",
         }
     )
     assert route is True
-    assert reason == "missing_supporting_docs"
+    assert reason == "coverage_exclusion_review"
+
+    route, reason = should_route_to_human(
+        {
+            "has_claim": True,
+            "contract_compliant": True,
+            "deck_carriage_approved": True,
+            "docs_complete": True,
+            "declaration_matched": False,
+            "claimed_amount_eur": 500.0,
+            "incident_type": "damage",
+        }
+    )
+    assert route is True
+    assert reason == "declaration_mismatch"
 
 
 def test_deterministic_reproducibility():

@@ -1,13 +1,15 @@
 {
   "total_rows": 240,
   "claim_rows": 180,
-  "human_review_rows": 104,
-  "auto_eligible_rows": 136,
+  "human_review_rows": 134,
+  "auto_eligible_rows": 106,
   "reason_counts": {
-    "auto_eligible": 76,
     "no_claim_event": 60,
-    "missing_supporting_docs": 56,
-    "complex_incident_type": 34,
-    "high_value_claim": 14
+    "auto_eligible": 46,
+    "missing_supporting_docs": 43,
+    "coverage_exclusion_review": 40,
+    "complex_incident_type": 24,
+    "declaration_mismatch": 16,
+    "high_value_claim": 11
   }
 }

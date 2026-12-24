@@ -36,3 +36,14 @@ freight-claims-risk-simulation/
 ├── pytest.ini
 ├── requirements.txt
 └── README.md
+```
+## Reproduce
+```bash
+python3 -m src.simulate_claims
+duckdb -c ".read sql/kpi_summary.sql"
+PYTHONPATH=. pytest -q
+```
+## Limitations & Next Steps
+- Independent per-scenario sampling at modest shipment counts can produce negative `delta_claim_eur` variance on individual slices; common-random-number pairing is a natural next iteration.
+
+- Policy clauses, OCR/document ingestion, and production serving are intentionally out of scope for this prototype.

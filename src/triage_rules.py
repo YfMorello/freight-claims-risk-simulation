@@ -68,6 +68,15 @@ def run_triage(
     output_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
 
+def should_route_to_human(row: dict) -> tuple[bool, str]:
+    if not row["docs_complete"]:
+        return True, "missing_supporting_docs"
+    if row["claimed_amount_eur"] >= 10000:
+        return True, "high_value_claim"
+    if row["incident_type"] in {"temp_excursion", "disputed_liability"}:
+        return True, "complex_incident_type"
+    return False, "auto_eligible"
+
 
 if __name__ == "__main__":
     result = run_triage()

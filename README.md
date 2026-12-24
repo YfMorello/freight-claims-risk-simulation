@@ -9,7 +9,7 @@ Synthetic freight-claims simulation, deterministic human-in-the-loop triage, con
 ## Architecture
 - `src/simulate_claims.py`: Generates deterministic claim records with corridor, incident type, liability caps, and guardrail flags.
 - `src/triage_rules.py`: Routes records to human review with explicit reason codes and exports `outputs/triage_summary.json`.
-- `src/forecast_claims.py`: *(Next step)* Time-split baseline forecasting for payout intensity and human-review queue volume.
+- `src/forecast_claims.py`: Planned time-split baseline forecasting for payout intensity and human-review queue volume.
 - `tests/test_contracts.py`: Schema, non-negativity, liability-cap, subrogation consistency, and reproducibility checks.
 
 ## Quick Run
